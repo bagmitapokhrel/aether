@@ -63,6 +63,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="google-site-verification" content="rYISkdCeXb1nUTgbGekQsaKE1lPVgHT7i4B-7KDPFJ4" />
+      </head>
       <body className={`${lora.variable} ${dmSans.variable} ${caveat.variable} ${jetbrainsMono.variable}`}>
         <script
           type="application/ld+json"
