@@ -1,50 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAF6F0;
-  --foreground: #2B211D;
-  --accent: #6B2737;
-  --accent-soft: #E8D9D4;
-  --muted: #6B5D4F;
+  --background: #F5F3ED;
+  --foreground: #171717;
+  --accent: #B7E34A;
+  --accent-soft: #E8EED8;
+  --muted: #77766F;
 }
 
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-serif);
-  }
-
-  button {
-    cursor: pointer;
-  }
-
-  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); overflow-x: hidden; }
+  h1, h2, h3, h4 { font-family: var(--font-sans); }
+  button { cursor: pointer; }
+  ::selection { background: var(--accent); color: var(--foreground); }
 }
 
-html, body {
-  overflow-x: hidden;
-  width: 100%;
+html, body { overflow-x: hidden; width: 100%; }
+a { text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-
-@media print {
-  nav,
-  footer {
-    display: none !important;
-  }
-}
+@media print { nav, footer { display: none !important; } }
