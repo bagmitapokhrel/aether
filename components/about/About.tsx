@@ -4,81 +4,43 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Container from "../layout/Container";
 
+const facts = [
+  ["01", "I ask better questions", "Before jumping to a solution, I want to understand the actual problem."],
+  ["02", "I think in systems", "People, processes, data, and technology are connected. I enjoy seeing how."],
+  ["03", "I learn by building", "Projects help me connect classroom concepts with practical decisions and trade-offs."],
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-32">
+    <section id="about" className="py-24 sm:py-32">
       <Container>
-        <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="font-hand text-2xl text-[var(--accent)]">
-              a bit more about me
-            </p>
-
-            <h2 className="mt-3 font-serif text-4xl leading-snug text-[var(--foreground)] sm:text-5xl">
-              I didn't fall in love with code.
-              <br />
-              I just kept showing up for it.
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="relative max-w-sm">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[var(--accent-soft)]">
+              <Image src="/photos/Bagmitaa-portrait.jpg" alt="Bagmita Pokhrel" fill className="object-cover grayscale" />
+            </div>
+            <p className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]"><span>The person behind the analysis</span><span>02</span></p>
+          </div>
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">A little context</p>
+            <h2 className="mt-5 max-w-3xl font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-6xl">
+              Curiosity is my <span className="font-serif font-normal italic">competitive</span> advantage.
             </h2>
-
-            <div className="mt-10 space-y-6 font-sans text-lg leading-8 text-[var(--muted)]">
-              <p>
-                I'm currently a BIM (Bachelor in Information Management) student,
-                figuring out development mostly by building things and breaking
-                them.
-              </p>
-              <p>
-                I'm not going to tell you I've always dreamed of being a
-                developer, or that I code sixteen hours a day out of pure
-                passion. That's not true, and I'd rather you know the real
-                version.
-              </p>
-
-              <p>
-                What's true is this — when something doesn't work, I can't
-                leave it alone. I'll sit with a bug longer than I should. I'll
-                rebuild something three times if the first two versions feel
-                wrong, even if no one else would've noticed.
-              </p>
-
-              <p>
-                I care about things being <em className="text-[var(--foreground)]">right</em>,
-                not just finished. That's probably the closest thing I have to
-                a work philosophy.
-              </p>
-
-              <p>
-                Outside of that, I'm quiet, a little old-fashioned, and I'd
-                rather write one honest sentence than ten polished ones.
-              </p>
+            <div className="mt-8 max-w-2xl space-y-5 text-base leading-8 text-[var(--muted)] sm:text-lg">
+              <p>I'm studying Bachelor in Information Management (BIM), a field that sits at the intersection of business and technology. That intersection is where I want to build my career.</p>
+              <p>I'm moving toward business analysis and business analytics: understanding needs, mapping processes, working with information, and using evidence to make decisions clearer. My development projects give me a practical view of how digital products are planned and built.</p>
+              <p>I'm still learning, and I prefer showing the work over pretending I've mastered everything. The goal is to keep getting sharper — in how I think, communicate, analyse, and build.</p>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="relative mx-auto w-full max-w-sm lg:mx-0 lg:mt-16"
-          >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[var(--muted)]/20 bg-[var(--accent-soft)]/30">
-              <Image
-                src="/photos/Bagmitaa-portrait.jpg"
-                alt="Bagmita Pokhrel"
-                fill
-                className="object-cover grayscale transition-all duration-300 hover:grayscale-0"
-              />
-            </div>
-            <p className="mt-4 text-center font-hand text-xl text-[var(--muted)]">
-              me, on an ordinary day
-            </p>
-          </motion.div>
-
+          </div>
+        </div>
+        <div className="mt-20 border-t border-[var(--muted)]/25">
+          {facts.map(([n, title, body]) => (
+            <motion.div key={n} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid gap-3 border-b border-[var(--muted)]/25 py-7 sm:grid-cols-[70px_0.8fr_1.2fr] sm:items-baseline">
+              <span className="font-mono text-xs text-[var(--accent)]">{n}</span>
+              <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">{title}</h3>
+              <p className="max-w-xl text-sm leading-6 text-[var(--muted)] sm:text-base">{body}</p>
+            </motion.div>
+          ))}
         </div>
       </Container>
     </section>
