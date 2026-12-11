@@ -6,38 +6,60 @@ import { FaGithub } from "react-icons/fa";
 import Container from "../layout/Container";
 
 const projects = [
-  { number: "01", title: "GymCart", tagline: "An ecommerce site for fitness gear.", note: "I built this because I was tired of clunky checkout flows on the sites I actually shopped on. It's not revolutionary — it's just a store that works the way I think a store should. Cart, payments, auth, done properly.", tech: "Next.js, Node.js, Express, MySQL", demo: "https://your-gymcart-demo.vercel.app", github: "https://github.com/bagmitapokhrel/gym-cart" },
-  { number: "02", title: "AI Study Assistant", tagline: "A tool to help students study smarter, not longer.", note: "This came out of watching friends rewrite the same notes over and over. It summarizes, quizzes, and organizes — nothing flashy, just something that saves the hours I used to waste before exams.", tech: "Next.js, OpenAI, Tailwind CSS", demo: "https://your-study-assistant-demo.vercel.app", github: "https://github.com/bagmitapokhrel/ai-study-assistant" },
-  { number: "03", title: "Realtime Collaboration", tagline: "A shared workspace that updates as you type.", note: "The hardest part wasn't the UI, it was making sure two people editing the same thing at once didn't break everything. I spent more time on that one problem than on the rest of the app combined.", tech: "Next.js, Socket.io, MongoDB", demo: "https://your-realtime-demo.vercel.app", github: "https://github.com/bagmitapokhrel/realtime-collaboration-tool" },
-  { number: "04", title: "E Commerce System ", tagline: "A complete e-commerce system with admin panel.", note: "This project was built to provide a complete e-commerce solution with an admin panel for managing products, orders, and users. It includes features like product listing, shopping cart, checkout process, and user authentication.", tech: "python Django, SQlite, HTML, CSS", demo: "https://your-ecommerce-demo.vercel.app", github: "https://github.com/bagmitapokhrel/e-commerce-system" },
+  {
+    number: "01", type: "Internship · E-commerce", title: "Better Home Interior",
+    tagline: "A digital storefront and business management experience.",
+    note: "Working on an interior-products e-commerce platform, including product catalogues, category structures, customer journeys, cart and checkout flows, and business-side management screens. The project has helped me think about how operational needs become product requirements.",
+    lens: "Business processes · Product workflows · E-commerce",
+    tech: "Astro, Vue, Tailwind CSS, Django, Django REST Framework",
+    github: "https://github.com/skillmantracode/e-commerce",
+  },
+  {
+    number: "02", type: "Academic project · B2C / B2B", title: "GymCart",
+    tagline: "An e-commerce concept for fitness products and bulk buyers.",
+    note: "Designed around two customer types: individual shoppers and gym owners purchasing in bulk. The project explores account types, bulk pricing, product discovery, cart and order flows — and how different customer needs shape one platform.",
+    lens: "Customer segments · Pricing logic · User journeys",
+    tech: "React, Node.js, Express, MySQL",
+    github: "https://github.com/bagmitapokhrel/gym-cart",
+  },
+  {
+    number: "03", type: "Personal project · Django", title: "E-commerce System",
+    tagline: "A practical build of the core online shopping journey.",
+    note: "Built a Django-based store with customer authentication, product browsing, cart management, checkout, cash on delivery, and eSewa payment flow. It gave me a hands-on view of the steps behind an online order.",
+    lens: "Order lifecycle · Checkout · System thinking",
+    tech: "Python, Django, SQLite, Bootstrap",
+    github: "https://github.com/bagmitapokhrel/luniva-commerce",
+  },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-32">
+    <section id="projects" className="bg-[var(--foreground)] py-24 text-[var(--background)] sm:py-32">
       <Container>
-        <motion.p initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-hand text-2xl text-[var(--accent)]">things I've built</motion.p>
-        <motion.h2 initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="mt-3 max-w-2xl font-serif text-4xl leading-snug text-[var(--foreground)] sm:text-5xl">Not everything worked the first time. Here's what did, eventually.</motion.h2>
-
-        <div className="mt-20 divide-y divide-[var(--muted)]/20">
-          {projects.map((project, i) => {
-            const linkClass = "group inline-flex items-center gap-1.5 font-sans text-sm text-[var(--foreground)] underline decoration-[var(--muted)]/40 underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]";
-            return (
-              <motion.div key={project.number} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6, delay: i * 0.05 }} className="grid gap-4 py-12 lg:grid-cols-[80px_1fr]">
-                <span className="font-hand text-3xl text-[var(--accent)]">{project.number}</span>
-                <div className="max-w-2xl">
-                  <h3 className="font-serif text-3xl text-[var(--foreground)]">{project.title}</h3>
-                  <p className="mt-1 font-sans text-base text-[var(--muted)]">{project.tagline}</p>
-                  <p className="mt-5 font-sans text-lg leading-8 text-[var(--muted)]">{project.note}</p>
-                  <p className="mt-5 font-sans text-sm tracking-wide text-[var(--accent)]">{project.tech}</p>
-                  <div className="mt-6 flex flex-wrap gap-4">
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className={linkClass}>Live demo<ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}><FaGithub size={14} />Source code</a>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="flex flex-col justify-between gap-8 border-b border-[var(--background)]/20 pb-10 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Selected work / 03</p>
+            <h2 className="mt-5 max-w-3xl font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-6xl">Built with code.<br /><span className="font-serif font-normal italic">Understood through business.</span></h2>
+          </div>
+          <p className="max-w-xs text-sm leading-6 text-[var(--background)]/65">A few projects that shaped how I think about products, people, processes, and technology.</p>
+        </div>
+        <div className="divide-y divide-[var(--background)]/20">
+          {projects.map((p, i) => (
+            <motion.article key={p.number} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55 }} className="grid gap-6 py-10 md:grid-cols-[70px_0.9fr_1.1fr] md:gap-10 md:py-14">
+              <span className="font-mono text-xs text-[var(--accent)]">{p.number}</span>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--background)]/50">{p.type}</p>
+                <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{p.title}</h3>
+                <p className="mt-3 text-base text-[var(--background)]/65">{p.tagline}</p>
+              </div>
+              <div>
+                <p className="text-sm leading-7 text-[var(--background)]/75 sm:text-base">{p.note}</p>
+                <p className="mt-5 font-mono text-[10px] uppercase leading-5 tracking-[0.13em] text-[var(--accent)]">{p.lens}</p>
+                <p className="mt-3 text-xs leading-5 text-[var(--background)]/50">{p.tech}</p>
+                <a href={p.github} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border-b border-[var(--accent)] pb-1 text-sm transition-colors hover:text-[var(--accent)]"><FaGithub /> View source <ArrowUpRight size={14} /></a>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </Container>
     </section>
